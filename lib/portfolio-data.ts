@@ -56,9 +56,9 @@ export const timelineData: TimelineEntry[] = [
   {
     id: "exp-4",
     type: "work",
-    title: "Intern (Contract Basis)",
+    title: "Intern",
     organization: "Data Strive Labs",
-    dateRange: "Sep. 2026 – Dec. 2026",
+    dateRange: "Sep. 2026 – Present",
     bullets: [
       "Built a car wash operations app covering daily wash logging with photos, monthly invoicing, UPI QR payments and dues follow-up for 300+ customers.",
       "Designed separate worker, owner, customer and admin views, with offline photo queueing and a Telugu/English interface for workers.",
@@ -160,7 +160,7 @@ export const projectData: ProjectEntry[] = [
     title: "Car Wash Operations App",
     category: "fullstack-backend",
     categoryLabel: "Full Stack & Backend",
-    description: "Contract app built at Data Strive Labs: daily wash logging, monthly billing, UPI QR collection and dues tracking, with offline support and Telugu/English worker screens.",
+    description: "Built at Data Strive Labs: daily wash logging, monthly billing, UPI QR collection and dues tracking, with offline support and Telugu/English worker screens.",
     tags: ["JavaScript", "PWA", "Cloudflare Workers", "D1", "R2"],
     year: "2026",
     featured: true
