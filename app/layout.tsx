@@ -1,74 +1,33 @@
-// import { Analytics } from '@vercel/analytics/next'
-import type { Metadata, Viewport } from 'next'
-import { Inter, Syne } from 'next/font/google'
-import PageLoader from '@/components/loader'
-import './globals.css'
+import type { Metadata } from "next";
+import { Barlow, Barlow_Condensed } from "next/font/google";
+import "./globals.css";
 
-const inter = Inter({ variable: '--font-inter', subsets: ['latin'] })
-const syne = Syne({
-  variable: '--font-syne',
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
-})
+const body = Barlow({ variable: "--font-body", subsets: ["latin"], weight: ["400", "500", "600"] });
+const sign = Barlow_Condensed({ variable: "--font-sign", subsets: ["latin"], weight: ["600", "700"] });
+
+const title = "Pinapaka Lokesh | Backend and AI engineer";
+const description =
+  "Projects, internship work and brain tumor MRI research by Pinapaka Lokesh, drawn as a transit map.";
+const url = "https://lokesh8599-portfolio.vercel.app";
 
 export const metadata: Metadata = {
-  title: 'Pinapaka Lokesh | Software Designer & Engineer',
-  description:
-    'Personal portfolio of Pinapaka Lokesh, a software designer and engineer crafting clean, thoughtful digital experiences.',
-  generator: 'v0.app',
-  openGraph: {
-    title: 'Pinapaka Lokesh | Software Designer & Engineer',
-    description:
-      'Personal portfolio of Pinapaka Lokesh, a software designer and engineer crafting clean, thoughtful digital experiences.',
-    url: 'https://lokesh.dev',
-    siteName: 'Pinapaka Lokesh Portfolio',
-    locale: 'en_US',
-    type: 'website',
-  },
-}
+  metadataBase: new URL(url),
+  title,
+  description,
+  openGraph: { title, description, url, type: "website" },
+};
 
-export const viewport: Viewport = {
-  colorScheme: 'dark light',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#1c1c20' },
-  ],
-}
+// Apply the saved or system theme before first paint.
+const themeScript = `(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
+document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()`;
 
-// Set theme before paint to avoid flash. Defaults to dark.
-const themeScript = `
-(function () {
-  try {
-    var stored = localStorage.getItem('theme');
-    var theme = stored || 'dark';
-    document.documentElement.classList.toggle('dark', theme === 'dark');
-  } catch (e) {
-    document.documentElement.classList.add('dark');
-  }
-})();
-`
-
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${ inter.variable } ${ syne.variable } bg-background`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={`${body.variable} ${sign.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css" />
       </head>
-      <body className="font-sans antialiased">
-        <PageLoader />
-        {children}
-        {/* {process.env.NODE_ENV === 'production' && <Analytics />} */}
-      </body>
+      <body>{children}</body>
     </html>
-  )
+  );
 }
