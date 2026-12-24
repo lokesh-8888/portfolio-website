@@ -9,103 +9,99 @@ export const lines: Record<Line, string> = {
 export interface Project {
   id: string;
   name: string;
-  /** Short name for the map */
-  short: string;
   lines: Line[];
   summary: string;
   tags: string[];
   code?: string;
   demo?: string;
   note?: string;
-  /** Position on the 1000 x 440 route map */
-  at: [number, number];
 }
 
 const gh = (repo: string) => `https://github.com/lokesh-8888/${repo}`;
 
 export const projects: Project[] = [
   {
-    id: "carwash", name: "Car Wash Operations App", short: "Car wash app", lines: ["backend"], at: [910, 80],
+    id: "carwash", name: "Car Wash Operations App", lines: ["backend"],
     summary: "Daily wash logging, monthly billing and UPI collection for a car wash with 300+ customers, built on contract at Data Strive Labs.",
     tags: ["JavaScript", "PWA", "Cloudflare Workers", "D1", "R2", "Apps Script"],
     note: "Contract work",
   },
   {
-    id: "bloodbank", name: "Blood Bank Management System", short: "Blood bank", lines: ["backend"], at: [90, 80],
+    id: "bloodbank", name: "Blood Bank Management System", lines: ["backend"],
     summary: "Role-based donation, request and inventory management for donors, recipients and admins, with JWT auth.",
     tags: ["Node.js", "Express", "MongoDB", "JWT"], code: gh("blood-bank-management-system"),
   },
   {
-    id: "food", name: "Food Delivery Backend", short: "Food delivery", lines: ["backend"], at: [230, 80],
+    id: "food", name: "Food Delivery Backend", lines: ["backend"],
     summary: "API for restaurants, orders and delivery agents with live order tracking, Razorpay payments and role-based access.",
     tags: ["Node.js", "MongoDB", "Socket.io", "Razorpay"], code: gh("food-delivery-backend"),
   },
   {
-    id: "career", name: "AI Career Intelligence Platform", short: "Career platform", lines: ["backend", "ai"], at: [403, 150],
+    id: "career", name: "AI Career Intelligence Platform", lines: ["backend", "ai"],
     summary: "Reads a resume, finds skill gaps and builds a career roadmap using a Neo4j skill graph, SpaCy extraction and LLM fallback.",
     tags: ["React", "FastAPI", "Neo4j", "Redis", "Docker", "SpaCy"], code: gh("AI-Career-Platform"),
   },
   {
-    id: "queuectl", name: "queuectl", short: "queuectl", lines: ["backend"], at: [610, 80],
+    id: "queuectl", name: "queuectl", lines: ["backend"],
     summary: "Command-line background job queue with SQLite as the single source of truth, safe across several worker processes and tested for crash recovery.",
     tags: ["Python", "SQLite", "Concurrency", "CLI"], code: gh("queuectl"),
   },
   {
-    id: "razorledger", name: "RazorLedger AI", short: "RazorLedger", lines: ["backend"], at: [760, 80],
+    id: "razorledger", name: "RazorLedger AI", lines: ["backend"],
     summary: "Reconciles payment, settlement and ledger records. Java safety policies decide what may auto-resolve; unclear cases go to a person.",
     tags: ["Java", "Python", "React", "LLM"], code: gh("razorledger-ai"),
   },
   {
-    id: "faqflow", name: "FaqFlow", short: "FaqFlow", lines: ["ai"], at: [90, 220],
+    id: "faqflow", name: "FaqFlow", lines: ["ai"],
     summary: "Customer support chatbot that answers from stored FAQs using retrieval-augmented generation, with chat memory.",
     tags: ["FastAPI", "Pinecone", "HuggingFace", "Groq"], code: gh("faq-flow-ai-using-RAG"),
     demo: "https://faq-flow-ai-using-rag.onrender.com/",
   },
   {
-    id: "documind", name: "DocuMind", short: "DocuMind", lines: ["ai"], at: [230, 220],
+    id: "documind", name: "DocuMind", lines: ["ai"],
     summary: "Ask questions of PDF, Word and PowerPoint files, with OCR for scans, streamed answers and source citations.",
     tags: ["FastAPI", "React", "Pinecone", "FastEmbed", "Tesseract"], code: gh("DocuMind-AI"),
   },
   {
-    id: "lenny", name: "Lenny Growth Assistant", short: "Lenny assistant", lines: ["ai"], at: [570, 220],
+    id: "lenny", name: "Lenny Growth Assistant", lines: ["ai"],
     summary: "Local-first product and growth assistant that cites its answers from 260+ podcast transcripts.",
     tags: ["FastAPI", "React", "pgvector", "Ollama"], code: gh("lenny-growth-assistant"),
   },
   {
-    id: "finance", name: "AI Finance Controller", short: "Finance controller", lines: ["ai"], at: [910, 220],
+    id: "finance", name: "AI Finance Controller", lines: ["ai"],
     summary: "Matches bank, gateway, ledger and invoice records deterministically, then uses an LLM to investigate what is left, with a hash-chained audit log.",
     tags: ["Python", "SQLite", "LLM", "Docker"], code: gh("ai-finance-controller"),
   },
   {
-    id: "dengue", name: "Dengue Prediction with KNN", short: "Dengue KNN", lines: ["data"], at: [90, 360],
+    id: "dengue", name: "Dengue Prediction with KNN", lines: ["data"],
     summary: "K-nearest neighbours classifier for dengue prediction from tabular data, from preprocessing to evaluation.",
     tags: ["Python", "Scikit-learn", "Pandas"], code: gh("knn_dengue-ml-project"),
   },
   {
-    id: "sentiment", name: "E-Commerce Sentiment Analysis", short: "Sentiment", lines: ["data"], at: [260, 360],
+    id: "sentiment", name: "E-Commerce Sentiment Analysis", lines: ["data"],
     summary: "DistilBERT fine-tuned on 25,000 IMDB reviews, reaching 91.28% accuracy, with aspect extraction and a dashboard.",
     tags: ["Transformers", "Flask", "React", "Supabase"], code: gh("ecommerce-sentiment-analysis"),
     note: "Group project",
   },
   {
-    id: "deepfake", name: "DeepFake Audio Detection", short: "DeepFake audio", lines: ["data"], at: [450, 360],
+    id: "deepfake", name: "DeepFake Audio Detection", lines: ["data"],
     summary: "CNN on MFCC features from ASVspoof 2019 that labels an audio clip real or spoofed, served through Streamlit.",
     tags: ["TensorFlow", "Librosa", "CNN", "Streamlit"], code: gh("deepfake_audio_detection_system"),
   },
   {
-    id: "zomato", name: "Zomato Data Engineering Pipeline", short: "Zomato pipeline", lines: ["data", "ai"], at: [737, 290],
+    id: "zomato", name: "Zomato Data Engineering Pipeline", lines: ["data", "ai"],
     summary: "Snowflake warehouse modelled with dbt and run by Airflow, with review enrichment, text-to-SQL and review search on top.",
     tags: ["Snowflake", "dbt", "Airflow", "Docker", "Streamlit"], code: gh("zomato-ai-data-engineering"),
   },
   {
-    id: "brain", name: "Brain Tumor Detection from MRI", short: "Brain tumor MRI", lines: ["data"], at: [910, 360],
+    id: "brain", name: "Brain Tumor Detection from MRI", lines: ["data"],
     summary: "Ongoing research: a deep learning model built from scratch to detect and classify brain tumors in MRI scans.",
     tags: ["Deep learning", "Computer vision", "Medical imaging"],
     note: "Research in progress",
   },
 ];
 
-/** Projects that are not stations on the map */
+/** Smaller projects */
 export const moreProjects = [
   { name: "E-Commerce Transaction Platform", about: "Event-driven order processing with SQS and Kubernetes", code: gh("ecommerce-platform") },
   { name: "Bank Management System", about: "Java and MySQL accounts, transfers and PDF statements", code: gh("Bank-Management-System") },
