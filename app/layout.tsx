@@ -1,26 +1,74 @@
-import type { Metadata } from "next";
-import { Figtree, Unbounded } from "next/font/google";
-import "./globals.css";
+// import { Analytics } from '@vercel/analytics/next'
+import type { Metadata, Viewport } from 'next'
+import { Inter, Syne } from 'next/font/google'
+import PageLoader from '@/components/loader'
+import './globals.css'
 
-const body = Figtree({ variable: "--font-body", subsets: ["latin"] });
-const display = Unbounded({ variable: "--font-display", subsets: ["latin"] });
-
-const title = "Pinapaka Lokesh | Backend and AI engineer";
-const description =
-  "Projects, internship work and brain tumor MRI research by Pinapaka Lokesh, told through an interactive 3D particle scene.";
-const url = "https://lokesh8599-portfolio.vercel.app";
+const inter = Inter({ variable: '--font-inter', subsets: ['latin'] })
+const syne = Syne({
+  variable: '--font-syne',
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
+})
 
 export const metadata: Metadata = {
-  metadataBase: new URL(url),
-  title,
-  description,
-  openGraph: { title, description, url, type: "website" },
-};
+  title: 'Pinapaka Lokesh | Software Designer & Engineer',
+  description:
+    'Personal portfolio of Pinapaka Lokesh, a software designer and engineer crafting clean, thoughtful digital experiences.',
+  generator: 'v0.app',
+  openGraph: {
+    title: 'Pinapaka Lokesh | Software Designer & Engineer',
+    description:
+      'Personal portfolio of Pinapaka Lokesh, a software designer and engineer crafting clean, thoughtful digital experiences.',
+    url: 'https://lokesh.dev',
+    siteName: 'Pinapaka Lokesh Portfolio',
+    locale: 'en_US',
+    type: 'website',
+  },
+}
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export const viewport: Viewport = {
+  colorScheme: 'dark light',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#1c1c20' },
+  ],
+}
+
+// Set theme before paint to avoid flash. Defaults to dark.
+const themeScript = `
+(function () {
+  try {
+    var stored = localStorage.getItem('theme');
+    var theme = stored || 'dark';
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  } catch (e) {
+    document.documentElement.classList.add('dark');
+  }
+})();
+`
+
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
   return (
-    <html lang="en" className={`${body.variable} ${display.variable}`}>
-      <body>{children}</body>
+    <html
+      lang="en"
+      className={`${ inter.variable } ${ syne.variable } bg-background`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css" />
+      </head>
+      <body className="font-sans antialiased">
+        <PageLoader />
+        {children}
+        {/* {process.env.NODE_ENV === 'production' && <Analytics />} */}
+      </body>
     </html>
-  );
+  )
 }
